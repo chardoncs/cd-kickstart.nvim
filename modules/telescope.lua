@@ -1,14 +1,9 @@
 return {
   {
     'nvim-telescope/telescope.nvim',
-    version = "*",
+    version = '*',
     dependencies = {
       'nvim-lua/plenary.nvim',
-      -- Native FZF replacement written in C
-      {
-        'nvim-telescope/telescope-fzf-native.nvim',
-        build = "make",
-      },
     },
     opts = {
       defaults = {
@@ -25,8 +20,6 @@ return {
       },
     },
     init = function ()
-      require("telescope").load_extension("fzf")
-
       local builtin = require('telescope.builtin')
 
       vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "Telescope: [F]ind [F]iles in working directory" })
@@ -67,6 +60,17 @@ return {
       )
     end,
   },
+  -- FZF implemention in C
+  {
+    'nvim-telescope/telescope-fzf-native.nvim',
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    build = "make",
+    config = function ()
+      require("telescope").load_extension("fzf")
+    end,
+  },
   {
     "nvim-telescope/telescope-file-browser.nvim",
     dependencies = {
@@ -74,7 +78,7 @@ return {
       "nvim-telescope/telescope.nvim",
     },
     config = function ()
-      require("telescope").load_extension "file_browser"
+      require("telescope").load_extension("file_browser")
     end,
     init = function ()
       vim.keymap.set(
@@ -102,7 +106,27 @@ return {
     end,
   },
   {
-    "LukasPietzschmann/telescope-tabs",
+    "nvim-telescope/telescope-frecency.nvim",
+    version = "*",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    config = function ()
+      require("telescope").load_extension("frecency")
+    end,
+    init = function()
+      vim.keymap.set(
+        'n',
+        '<leader>fr',
+        function()
+          require("telescope").extensions.frecency.frecency()
+        end,
+        { desc = "Telescope F[r]ecency: Open frecency search in working directory" }
+      )
+    end,
+  },
+  {
+    "chardoncs/telescope-tabs",
     dependencies = {
       "nvim-telescope/telescope.nvim",
     },
