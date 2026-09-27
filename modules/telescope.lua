@@ -4,6 +4,14 @@ return {
     version = '*',
     dependencies = {
       'nvim-lua/plenary.nvim',
+      -- FZF implemention in C
+      {
+        'nvim-telescope/telescope-fzf-native.nvim',
+        dependencies = {
+          "nvim-telescope/telescope.nvim",
+        },
+        build = "make",
+      },
     },
     opts = {
       defaults = {
@@ -20,6 +28,8 @@ return {
       },
     },
     init = function ()
+      require("telescope").load_extension("fzf")
+
       local builtin = require('telescope.builtin')
 
       vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "Telescope: [F]ind [F]iles in working directory" })
@@ -58,17 +68,6 @@ return {
         end,
         { desc = "Telescope: [F]ind in an arbitrary directory" }
       )
-    end,
-  },
-  -- FZF implemention in C
-  {
-    'nvim-telescope/telescope-fzf-native.nvim',
-    dependencies = {
-      "nvim-telescope/telescope.nvim",
-    },
-    build = "make",
-    config = function ()
-      require("telescope").load_extension("fzf")
     end,
   },
   {
